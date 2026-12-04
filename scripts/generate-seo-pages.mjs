@@ -26,12 +26,6 @@ function escapeAttribute(value) {
     .replaceAll('>', '&gt;');
 }
 
-function upsertTag(html, pattern, tag) {
-  if (pattern.test(html)) return html.replace(pattern, tag);
-  if (!html.includes('</head>')) throw new Error('Could not find </head> while generating SEO pages.');
-  return html.replace('</head>', `  ${tag}\n  </head>`);
-}
-
 function withMetadata(template, page) {
   const canonical = siteOrigin + '/' + page.route;
   const title = escapeAttribute(page.title);
