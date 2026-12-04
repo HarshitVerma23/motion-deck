@@ -1,0 +1,58 @@
+
+/* =========================================
+   MOTION DECK — GALLERY NOISE
+========================================= */
+
+.noise {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.noise--fixed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.noise__grain,
+.noise__dust,
+.noise__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.noise__grain {
+  background-repeat: repeat;
+  background-position: 0 0;
+  will-change: background-position, opacity;
+}
+
+.noise__dust {
+  display: block;
+}
+
+.noise__lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(35, 30, 24, 0.12) 0,
+    transparent 1px,
+    transparent 4px
+  );
+
+  background-size: 100% 4px;
+  will-change: background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noise__grain {
+    will-change: auto;
+  }
+}
