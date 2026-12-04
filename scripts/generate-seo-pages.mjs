@@ -33,32 +33,32 @@ function upsertTag(html, pattern, tag) {
 }
 
 function withMetadata(template, page) {
-  const canonical = `${siteOrigin}/${page.route}`;
+  const canonical = siteOrigin + '/' + page.route;
   const title = escapeAttribute(page.title);
   const description = escapeAttribute(page.description);
-  const image = `${siteOrigin}/social-preview.png`;
+  const image = siteOrigin + '/social-preview.png';
 
-  let html = template.replace(/<title>[\\s\\S]*?<\\/title>/i, `<title>${title}</title>`);
-  const values = [
-    [/^description$/, `<meta name="description" content="${description}" />`],
-    [/^canonical$/, `<link rel="canonical" href="${canonical}" />`],
-    [/^og:title$/, `<meta property="og:title" content="${title}" />`],
-    [/^og:description$/, `<meta property="og:description" content="${description}" />`],
-    [/^og:url$/, `<meta property="og:url" content="${canonical}" />`],
-    [/^og:image$/, `<meta property="og:image" content="${image}" />`],
-    [/^og:image:alt$/, `<meta property="og:image:alt" content="Motion Deck — an independent digital art gallery" />`],
-    [/^twitter:card$/, `<meta name="twitter:card" content="summary_large_image" />`],
-    [/^twitter:title$/, `<meta name="twitter:title" content="${title}" />`],
-    [/^twitter:description$/, `<meta name="twitter:description" content="${description}" />`],
-    [/^twitter:image$/, `<meta name="twitter:image" content="${image}" />`],
+  const replacements = [
+    [/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>'],
+    [/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + description + '" />'],
+    [/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + canonical + '" />'],
+    [/<meta\s+property=["']og:title["'][^>]*>/i, '<meta property="og:title" content="' + title + '" />'],
+    [/<meta\s+property=["']og:description["'][^>]*>/i, '<meta property="og:description" content="' + description + '" />'],
+    [/<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + canonical + '" />'],
+    [/<meta\s+property=["']og:image["'][^>]*>/i, '<meta property="og:image" content="' + image + '" />'],
+    [/<meta\s+property=["']og:image:alt["'][^>]*>/i, '<meta property="og:image:alt" content="Motion Deck — an independent digital art gallery" />'],
+    [/<meta\s+name=["']twitter:card["'][^>]*>/i, '<meta name="twitter:card" content="summary_large_image" />'],
+    [/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + title + '" />'],
+    [/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + description + '" />'],
+    [/<meta\s+name=["']twitter:image["'][^>]*>/i, '<meta name="twitter:image" content="' + image + '" />'],
   ];
 
-  for (const [key, tag] of values) {
-    const keyText = key.source.replace(/^\\\^|\\\$$/g, '');
-    const match = keyText.startsWith('description') || keyText.startsWith('canonical')
-      ? new RegExp(`<(?:meta|link)\\s+[^>]*(?:name|rel)=["']${keyText}["'][^>]*>`, 'i')
-      : new RegExp(`<meta\\s+[^>]*property=["']${keyText}["'][^>]*>|<meta\\s+[^>]*name=["']${keyText}["'][^>]*>`, 'i');
-    html = upsertTag(html, match, tag);
+  let html = template;
+  for (const [pattern, tag] of replacements) {
+    if (!pattern.test(html)) {
+      throw new Error('Missing metadata tag while generating /' + page.route + ': ' + pattern);
+    }
+    html = html.replace(pattern, tag);
   }
 
   return html;
