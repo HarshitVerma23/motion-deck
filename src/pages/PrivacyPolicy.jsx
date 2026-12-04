@@ -98,20 +98,22 @@ export default function PrivacyPolicy() {
           <li>Security and diagnostic information.</li>
         </ul>
         <p>
-          Cloudflare Pages is our intended hosting provider. Cloudflare may
-          process this information as part of its network, hosting,
-          content-delivery, and security services.
+          Vercel is the current hosting and deployment provider for Motion Deck.
+          Vercel may process website-request information, including IP addresses,
+          location information derived from IP addresses, system configuration,
+          request timestamps, logs, and diagnostic data, to provide and secure
+          its platform.
         </p>
         <p>
-          We do not operate Cloudflare’s infrastructure and do not independently
-          determine all information it processes or how long its infrastructure
-          retains it. Further information is available in{' '}
+          We do not operate Vercel’s infrastructure or independently determine
+          all information it processes or how long its systems retain it.
+          Further information is available in{' '}
           <a
-            href="https://www.cloudflare.com/privacypolicy/"
+            href="https://vercel.com/legal/privacy-notice"
             target="_blank"
             rel="noreferrer"
           >
-            Cloudflare’s Privacy Policy
+            Vercel’s Privacy Notice
           </a>.
         </p>
       </section>
@@ -149,28 +151,24 @@ export default function PrivacyPolicy() {
           sessionStorage in the audited version.
         </p>
         <p>
-          However, our hosting and security provider may use strictly necessary
-          cookies when particular security or traffic-management features are
-          enabled.
+          The current application code does not intentionally create or read
+          cookies for analytics, advertising, profiling, or visitor preferences.
         </p>
-        <p>Depending on the configuration, these may include:</p>
-        <ul>
-          <li><code>__cf_bm</code> — associated with Cloudflare bot-management features.</li>
-          <li><code>cf_clearance</code> — associated with Cloudflare security challenges.</li>
-          <li><code>_cfuvid</code> — associated with certain Cloudflare rate-limiting configurations.</li>
-        </ul>
         <p>
-          These cookies are not necessarily active on every visit. Their use
-          depends on the hosting and security configuration.
+          Vercel may process technical request metadata and use platform-level
+          security mechanisms as described in its Privacy Notice. These
+          provider-side operations are separate from application-level
+          analytics or advertising features, neither of which Motion Deck
+          currently uses.
+        </p>
+        <p>
+          The exact technical mechanisms used by the hosting platform may vary
+          with its configuration and are controlled by the provider.
         </p>
         <p>
           For further details, see{' '}
-          <a
-            href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Cloudflare’s Cookie Documentation
+          <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">
+            Vercel’s Privacy Notice
           </a>.
         </p>
         <p>Motion Deck does not currently use advertising or analytics cookies.</p>
@@ -179,17 +177,25 @@ export default function PrivacyPolicy() {
       <section className="legal-section" id="third-party-services">
         <h2><span>05</span> Third-party services</h2>
 
-        <h3>Cloudflare Pages</h3>
+        <h3>Vercel hosting and delivery</h3>
         <p>
-          Cloudflare Pages is our intended hosting and content-delivery platform.
-          Cloudflare may process technical request information to deliver
-          website content, cache resources, maintain availability, and protect
-          the website.
+          Vercel provides the hosting, deployment, and content-delivery
+          infrastructure for this version of Motion Deck. Vercel may process
+          technical information about visits to customer websites, including
+          request data and information derived from IP addresses, to deliver
+          content, maintain availability, diagnose issues, and protect its
+          platform.
         </p>
         <p>
-          Cloudflare operates a global network and may process relevant
-          technical metadata in different countries, according to its own
-          privacy and data-processing arrangements.
+          Vercel operates infrastructure across multiple locations. Relevant
+          technical information may therefore be processed in different
+          countries under Vercel’s privacy and data-processing arrangements.
+        </p>
+        <p>
+          See{' '}
+          <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">
+            Vercel’s Privacy Notice
+          </a>.
         </p>
 
         <h3>Email provider</h3>
