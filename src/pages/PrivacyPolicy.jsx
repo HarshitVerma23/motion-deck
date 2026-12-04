@@ -143,23 +143,16 @@ export default function PrivacyPolicy() {
       <section className="legal-section" id="cookies-and-similar-technologies">
         <h2><span>04</span> Cookies and similar technologies</h2>
         <p>
-          The current Motion Deck application does not intentionally set its own
-          cookies for analytics, advertising, profiling, or visitor preferences.
+          The current Motion Deck application does not intentionally set or read
+          its own cookies for analytics, advertising, profiling, or visitor
+          preferences. The audited application code also does not use
+          localStorage or sessionStorage.
         </p>
         <p>
-          The application was also found not to use localStorage or
-          sessionStorage in the audited version.
-        </p>
-        <p>
-          The current application code does not intentionally create or read
-          cookies for analytics, advertising, profiling, or visitor preferences.
-        </p>
-        <p>
-          Vercel may process technical request metadata and use platform-level
-          security mechanisms as described in its Privacy Notice. These
-          provider-side operations are separate from application-level
-          analytics or advertising features, neither of which Motion Deck
-          currently uses.
+          Vercel may process technical request information and use platform-level
+          security mechanisms as described in its Privacy Notice. These provider
+          operations are separate from application-level analytics and
+          advertising features, which Motion Deck does not currently integrate.
         </p>
         <p>
           The exact technical mechanisms used by the hosting platform may vary
@@ -171,7 +164,6 @@ export default function PrivacyPolicy() {
             Vercel’s Privacy Notice
           </a>.
         </p>
-        <p>Motion Deck does not currently use advertising or analytics cookies.</p>
       </section>
 
       <section className="legal-section" id="third-party-services">
