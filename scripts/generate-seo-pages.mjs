@@ -59,7 +59,7 @@ function withMetadata(template, page) {
 }
 
 const template = await readFile(join(distDirectory, 'index.html'), 'utf8');
-if (!/<div\\s+id="root"(?:\\s[^>]*)?><\\/div>/i.test(template)) {
+if (!/<div\s+id="root"(?:\s[^>]*)?><\/div>/i.test(template)) {
   throw new Error('The Vite index template did not contain the expected React root element.');
 }
 
