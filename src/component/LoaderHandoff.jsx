@@ -18,9 +18,12 @@ export default function LoaderHandoff({ children }) {
       return undefined;
     }
 
+    let cancelled = false;
     let fallbackTimer;
 
-    const frame = window.requestAnimationFrame(() => {
+    const beginExit = () => {
+      if (cancelled || !loader.isConnected) return;
+
       loader.classList.add('is-leaving');
 
       const finishOpening = (event) => {
@@ -37,11 +40,29 @@ export default function LoaderHandoff({ children }) {
       };
 
       loader.addEventListener('transitionend', finishOpening);
-      fallbackTimer = window.setTimeout(finishOpening, 900);
-    });
+      fallbackTimer = window.setTimeout(finishOpening, 1000);
+    };
+
+    const introAnimations =
+      typeof loader.getAnimations === 'function'
+        ? loader.getAnimations({ subtree: true })
+        : [];
+
+    if (introAnimations.length > 0) {
+      Promise.all(
+        introAnimations.map((animation) =>
+          animation.finished.catch(() => undefined)
+        )
+      ).then(() => {
+        if (!cancelled) beginExit();
+      });
+    } else {
+      // A fallback for browsers without the Web Animations API.
+      fallbackTimer = window.setTimeout(beginExit, 2200);
+    }
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      cancelled = true;
       window.clearTimeout(fallbackTimer);
     };
   }, []);
