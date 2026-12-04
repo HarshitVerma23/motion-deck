@@ -35,12 +35,14 @@
         min-height: 100svh;
         overflow: hidden;
         color: #26241f;
-        background: #f3f0e9;
+        background: rgba(243, 240, 233, .76);
+        -webkit-backdrop-filter: blur(12px) saturate(.88);
+        backdrop-filter: blur(12px) saturate(.88);
         opacity: 1;
-        transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0) scale(1);
         transition:
-          opacity 560ms cubic-bezier(.22, .61, .36, 1),
-          transform 720ms cubic-bezier(.22, .61, .36, 1);
+          opacity 640ms cubic-bezier(.22, .61, .36, 1),
+          transform 760ms cubic-bezier(.22, .61, .36, 1);
         will-change: opacity, transform;
       }
 
@@ -55,7 +57,7 @@
       #site-loader.is-leaving {
         opacity: 0;
         pointer-events: none;
-        transform: translate3d(0, -7px, 0);
+        transform: translate3d(0, -12px, 0) scale(1.008);
       }
 
       .site-loader__frame {
@@ -82,7 +84,7 @@
         font-weight: 700;
         letter-spacing: .17em;
         line-height: 1;
-        animation: loader-rise 700ms cubic-bezier(.2, .7, .2, 1) both;
+        animation: loader-rise 850ms cubic-bezier(.2, .7, .2, 1) both;
       }
 
       .site-loader__edition,
@@ -97,7 +99,7 @@
       }
 
       .site-loader__edition {
-        animation: loader-rise 700ms 90ms cubic-bezier(.2, .7, .2, 1) both;
+        animation: loader-rise 850ms 160ms cubic-bezier(.2, .7, .2, 1) both;
       }
 
       .site-loader__center {
@@ -110,9 +112,10 @@
 
       .site-loader__mark {
         display: block;
-        width: clamp(76px, 8.2vw, 108px);
+        width: clamp(116px, 12vw, 154px);
         height: auto;
-        margin-bottom: clamp(30px, 4vw, 48px);
+        margin-bottom: clamp(34px, 4.5vw, 54px);
+        filter: drop-shadow(0 12px 22px rgba(76, 65, 51, .07));
         overflow: visible;
       }
 
@@ -124,18 +127,18 @@
 
       .site-loader__mark-frame {
         stroke: #bdb3a4;
-        stroke-width: 1.15;
-        stroke-dasharray: 310;
-        stroke-dashoffset: 310;
-        animation: loader-draw 1050ms 120ms cubic-bezier(.5, 0, .25, 1) forwards;
+        stroke-width: 1.65;
+        stroke-dasharray: 420;
+        stroke-dashoffset: 420;
+        animation: loader-draw 1600ms 120ms cubic-bezier(.5, 0, .25, 1) forwards;
       }
 
       .site-loader__mark-inner {
         stroke: #b85c3d;
-        stroke-width: 1.5;
-        stroke-dasharray: 180;
-        stroke-dashoffset: 180;
-        animation: loader-draw 780ms 420ms cubic-bezier(.5, 0, .25, 1) forwards;
+        stroke-width: 1.9;
+        stroke-dasharray: 250;
+        stroke-dashoffset: 250;
+        animation: loader-draw 1400ms 620ms cubic-bezier(.5, 0, .25, 1) forwards;
       }
 
       .site-loader__title {
@@ -147,7 +150,7 @@
         letter-spacing: .23em;
         line-height: 1.6;
         opacity: 0;
-        animation: loader-rise 700ms 420ms cubic-bezier(.2, .7, .2, 1) forwards;
+        animation: loader-rise 850ms 920ms cubic-bezier(.2, .7, .2, 1) forwards;
       }
 
       .site-loader__rule {
@@ -165,7 +168,7 @@
         background: #b85c3d;
         transform: scaleX(0);
         transform-origin: left center;
-        animation: loader-rule 1050ms 250ms cubic-bezier(.22, .61, .36, 1) forwards;
+        animation: loader-rule 1450ms 420ms cubic-bezier(.22, .61, .36, 1) forwards;
       }
 
       .site-loader__caption {
@@ -177,11 +180,11 @@
         letter-spacing: .2em;
         line-height: 1.5;
         opacity: 0;
-        animation: loader-rise 650ms 580ms cubic-bezier(.2, .7, .2, 1) forwards;
+        animation: loader-rise 700ms 1450ms cubic-bezier(.2, .7, .2, 1) forwards;
       }
 
       .site-loader__footer {
-        animation: loader-rise 700ms 160ms cubic-bezier(.2, .7, .2, 1) both;
+        animation: loader-rise 850ms 260ms cubic-bezier(.2, .7, .2, 1) both;
       }
 
       @keyframes loader-draw {
@@ -273,8 +276,9 @@
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <path class="site-loader__mark-frame" d="M19 82V17H101V82H19Z" />
-            <path class="site-loader__mark-inner" d="M35 82V35H85V82M60 35V82" />
+            <path class="site-loader__mark-frame" d="M14 86V14H106V86H14Z" />
+            <path class="site-loader__mark-inner" d="M29 86V31H91V86" />
+            <path class="site-loader__mark-inner" d="M60 31V86" />
           </svg>
           <p class="site-loader__title">ART, OBJECTS &amp; EXPERIMENTS</p>
           <div class="site-loader__rule" aria-hidden="true"><span></span></div>
