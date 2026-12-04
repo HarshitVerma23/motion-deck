@@ -5,7 +5,7 @@ export default function LegalPageLayout({
   title,
   eyebrow = 'MOTION DECK / INFORMATION',
   summary,
-  lastUpdated = 'November 30, 2026',
+  lastUpdated = 'December 4, 2026',
   sections = [],
   children,
 }) {
@@ -34,7 +34,7 @@ export default function LegalPageLayout({
 
           <div className="legal-page__metadata">
             <span>LAST UPDATED</span>
-            <time dateTime="2026-11-30">{lastUpdated}</time>
+            <time dateTime="2026-12-04">{lastUpdated}</time>
           </div>
         </header>
 
