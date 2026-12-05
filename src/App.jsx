@@ -2695,6 +2695,15 @@ useLayoutEffect(() => {
         aria-labelledby="artwork-viewer-title"
         tabIndex={-1}
       >
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="artwork-viewer__close"
+            onClick={onClose}
+            aria-label="Close artwork viewer"
+          >
+            <X size={21} strokeWidth={1.5} />
+          </button>
         {/* Artwork */}
         <div key={`visual-${artwork.slug}`} className={`artwork-viewer__visual artwork-viewer__visual--${artwork.slug}`}>
           <div className="artwork-viewer__art">
@@ -2705,15 +2714,7 @@ useLayoutEffect(() => {
         {/* Artwork information */}
         <div ref={informationRef} className="artwork-viewer__information">
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="artwork-viewer__close"
-            onClick={onClose}
-            aria-label="Close artwork viewer"
-          >
-            <X size={21} strokeWidth={1.5} />
-          </button>
+
 
           <div className="artwork-viewer__content">
             <div key={`copy-${artwork.slug}`} className="artwork-viewer__study-copy">
