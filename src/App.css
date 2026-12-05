@@ -10075,3 +10075,107 @@
     transition: none;
   }
 }
+
+
+/* =========================================================
+   MOBILE FINISHING PASS
+   Final responsive corrections for phone widths and orientation.
+   Desktop gallery composition remains intentionally unchanged.
+========================================================= */
+
+@media (max-width: 760px) {
+  /* Keep the two editorial lines inside the viewport on narrow phones. */
+  .about-section .about-reveal__heading h2 {
+    font-size: clamp(42px, 12.8vw, 58px);
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+  }
+
+  /* Comfortable, consistent touch targets in the full-screen study viewer. */
+  .artwork-viewer__close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .artwork-viewer__study-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Footer links remain easy to tap without changing their quiet appearance. */
+  .site-footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 370px) {
+  .about-section .about-reveal__heading h2 {
+    font-size: clamp(40px, 12.6vw, 47px);
+  }
+}
+
+/* A landscape phone has more width than height: place artwork and copy
+   side-by-side instead of squeezing the portrait two-row viewer. */
+@media (max-width: 760px) and (orientation: landscape) {
+  .artwork-viewer__panel {
+    width: 100%;
+    height: min(760px, calc(100dvh - 24px));
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .artwork-viewer__visual {
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .artwork-viewer__information {
+    min-width: 0;
+    min-height: 0;
+    padding: 18px 18px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .artwork-viewer__eyebrow {
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .artwork-viewer__classification {
+    margin-top: 10px;
+    font-size: 9px;
+  }
+
+  .artwork-viewer__title {
+    margin: 16px 0 14px;
+    font-size: clamp(36px, 7vw, 52px);
+  }
+
+  .artwork-viewer__description {
+    margin: 14px 0 18px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .artwork-viewer__footer {
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 12px;
+  }
+
+  .artwork-viewer__close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .artwork-viewer__study-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
