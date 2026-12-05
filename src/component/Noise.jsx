@@ -135,6 +135,7 @@ const settingsRef = useRef(settings);
     const ctx = canvas?.getContext('2d');
     if (!root || !grain || !canvas || !ctx) return undefined;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const touchInput = window.matchMedia?.('(hover: none), (pointer: coarse)').matches ?? false;
     const scratchList = [];
     let raf = 0;
     let last = 0;
@@ -215,7 +216,9 @@ const settingsRef = useRef(settings);
       raf = 0;
       if (!alive) return;
       const s = settingsRef.current;
-      const rate = reduce ? 0 : s.fps;
+      // Keep the paper grain visible on touch devices without spending
+      // frames continuously shifting a fixed texture over the whole viewport.
+      const rate = reduce || touchInput ? 0 : s.fps;
       if (rate > 0 && now - last >= 1000 / rate) {
         const step = last ? Math.min(0.2, (now - last) / 1000) : 1 / rate;
         last = now;

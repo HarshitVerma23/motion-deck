@@ -56,3 +56,20 @@
     will-change: auto;
   }
 }
+
+
+/* On touch layouts the texture stays static, so avoid reserving a compositor
+   layer for background-position updates that are intentionally disabled. */
+@media (hover: none), (pointer: coarse) {
+  .noise__grain,
+  .noise__lines {
+    will-change: auto;
+  }
+}
+
+/* Follow the visible mobile viewport as browser chrome expands or collapses. */
+@supports (height: 100dvh) {
+  .noise--fixed {
+    height: 100dvh;
+  }
+}
